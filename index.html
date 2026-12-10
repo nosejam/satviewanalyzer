@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit Observatory</title>
+<link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.121/Build/Cesium/Widgets/widgets.css">
+<script src="https://cesium.com/downloads/cesiumjs/releases/1.121/Build/Cesium/Cesium.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#20312e;background:#f4f6f5;font:14px Inter,system-ui,sans-serif}header{padding:18px 24px;background:#163e36;color:white;font-size:21px;font-weight:650}main{display:grid;grid-template-columns:250px minmax(0,1fr) minmax(260px,24%);min-height:calc(100vh - 64px)}aside,section{min-width:0}aside{padding:20px;background:#fff;border-right:1px solid #ced8d4}h2{font-size:15px;margin:0;padding:14px 16px;border-bottom:1px solid #dde4e0}label{display:block;font-size:13px;font-weight:600;margin:14px 0 5px}input,select,button{font:inherit;max-width:100%}input,select{width:100%;border:1px solid #afbfba;padding:7px;border-radius:4px}button{border:0;background:#12644e;color:white;padding:10px;width:100%;margin-top:16px;border-radius:4px;cursor:pointer}button:disabled{opacity:.55}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.center,.right{background:white;min-width:0}.right{border-left:1px solid #ced8d4}#map{height:clamp(350px,54vh,760px);background:#151d23}#polar{height:310px}#timeline{height:215px}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:14px;border-bottom:1px solid #dde4e0}.bar h2{border:0}small,output{font-variant-numeric:tabular-nums}#slider{width:calc(100% - 32px);margin:6px 16px;accent-color:#12644e}.scroll{max-height:50vh;overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:7px;border-bottom:1px solid #e3eae7;text-align:right}th:first-child,td:first-child{text-align:left}th{position:sticky;top:0;background:#eff4f1}#status{font-size:13px;line-height:1.5}.scale{display:inline-block;width:50px;height:5px;background:linear-gradient(90deg,red,yellow,limegreen);vertical-align:middle}
+@media(max-width:960px){main{grid-template-columns:230px minmax(0,1fr)}.right{grid-column:2}}@media(max-width:650px){main{display:block}.right{border:0}aside{border-bottom:1px solid #ced8d4}}
+</style></head><body><header>Orbit Observatory</header><main><aside><form id="form">
+<strong>Observation setup</strong><label for="source">Orbit catalog</label><select id="source"><option value="archive">Daily archive</option><option value="upload">Upload TLE file</option></select><input type="file" aria-label="TLE file" id="file" hidden><small id="snapshot"></small>
+<label for="groups">Constellations</label><select id="groups" multiple size="6" required></select>
+<label>Ground station</label><small>Click the globe or enter coordinates.</small><div class="pair"><div><label for="lat">Latitude</label><input id="lat" type="number" step="any" min="-90" max="90" value="40.7128" required></div><div><label for="lon">Longitude</label><input id="lon" type="number" step="any" min="-180" max="180" value="-74.006" required></div></div>
+<label for="start">Start (UTC)</label><input id="start" type="datetime-local" step="1" required>
+<label for="end">End (UTC)</label><input id="end" type="datetime-local" step="1" required>
+<label for="mask">Elevation mask (degrees)</label><input id="mask" type="number" value="0" min="0" max="90" step="any" required>
+<label for="step">Sample interval (seconds)</label><input id="step" type="number" value="1" min=".1" step=".1" required>
+<button id="run">Run analysis</button><p id="status" role="status">Choose a TLE file to begin.</p></form></aside>
+<section class="center"><div class="bar"><h2>Ground track view</h2><small>0&deg; <i class="scale"></i> 90&deg;</small></div><div id="map"></div>
+<div class="bar"><h2>Satellites in view</h2><output id="clock"></output></div><div id="timeline"></div><input type="range" id="slider" min="0" max="0" value="0" disabled aria-label="Observation time"></section>
+<section class="right"><h2>Local sky</h2><div id="polar"></div><h2>Satellite bearings</h2><div class="scroll"><table><thead><tr><th>Satellite</th><th>Azimuth</th><th>Elevation</th></tr></thead><tbody id="rows"></tbody></table></div></section></main>
+<script src="earth-texture.js"></script>
+<script src="observatory.js"></script></body></html>
