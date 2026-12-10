@@ -12,6 +12,8 @@ const surface = new C.MaterialAppearance({
   flat: true, translucent: false, closed: true
 });
 viewer.scene.primitives.add(new C.Primitive({
+  // EllipsoidGeometry's image seam is at Greenwich. The map's seam is at 180 degrees.
+  modelMatrix: C.Matrix4.fromRotationTranslation(C.Matrix3.fromRotationZ(Math.PI)),
   geometryInstances: new C.GeometryInstance({geometry: new C.EllipsoidGeometry({
     radii: C.Cartesian3.multiplyByScalar(C.Ellipsoid.WGS84.radii, 0.999, new C.Cartesian3()),
     vertexFormat: surface.vertexFormat
