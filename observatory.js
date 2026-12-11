@@ -6,7 +6,8 @@ const viewer = new C.Viewer("map", {
   fullscreenButton: false, infoBox: false, selectionIndicator: false, requestRenderMode: true
 });
 viewer.scene.globe.baseColor = C.Color.fromCssColorString("#386c89");
-// Keep a drawable Earth beneath the terrain while Cesium's tile workers initialize.
+// A directly opened file can lack access to module workers.
+if (location.protocol === "file:") {
 const surface = new C.MaterialAppearance({
   material: C.Material.fromType("Image", {image: earthTexture}),
   flat: true, translucent: false, closed: true
@@ -20,9 +21,7 @@ viewer.scene.primitives.add(new C.Primitive({
   })}),
   appearance: surface, asynchronous: false, allowPicking: false
 }));
-viewer.imageryLayers.add(C.ImageryLayer.fromProviderAsync(
-  C.SingleTileImageryProvider.fromUrl(earthTexture)
-));
+}
 const mapSources = {
   streets: {
     url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -39,7 +38,9 @@ let basemapLayer;
 function changeBasemap() {
   if (basemapLayer) viewer.imageryLayers.remove(basemapLayer);
   const source = mapSources[$("basemap").value];
-  basemapLayer = source && viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProvider(source));
+  basemapLayer = source
+    ? viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProvider(source))
+    : viewer.imageryLayers.add(C.ImageryLayer.fromProviderAsync(C.SingleTileImageryProvider.fromUrl(earthTexture)));
   viewer.scene.requestRender();
 }
 if (location.protocol === "file:") {
