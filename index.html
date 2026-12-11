@@ -17,7 +17,7 @@
 <label for="mask">Elevation mask (degrees)</label><input id="mask" type="number" value="0" min="0" max="90" step="any" required>
 <label for="step">Sample interval (seconds)</label><input id="step" type="number" value="1" min=".1" step=".1" required>
 <button id="run">Run analysis</button><p id="status" role="status">Choose a TLE file to begin.</p></form></aside>
-<section class="center"><div class="bar"><h2>Ground track view</h2><small>0&deg; <i class="scale"></i> 90&deg;</small></div><div id="map"></div>
+<section class="center"><div class="bar" style="flex-wrap:wrap"><h2>Ground track view</h2><select id="basemap" aria-label="Basemap" style="width:auto"><option value="streets">OpenStreetMap</option><option value="satellite">NASA satellite</option><option value="earth">Basic Earth</option></select><small>0&deg; <i class="scale"></i> 90&deg;</small></div><div id="map"></div>
 <div class="bar"><h2>Satellites in view</h2><output id="clock"></output></div><div id="timeline"></div><input type="range" id="slider" min="0" max="0" value="0" disabled aria-label="Observation time"></section>
 <section class="right"><h2>Local sky</h2><div id="polar"></div><h2>Satellite bearings</h2><div class="scroll"><table><thead><tr><th>Satellite</th><th>Azimuth</th><th>Elevation</th></tr></thead><tbody id="rows"></tbody></table></div></section></main>
 <script src="earth-texture.js"></script>

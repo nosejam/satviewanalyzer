@@ -23,6 +23,32 @@ viewer.scene.primitives.add(new C.Primitive({
 viewer.imageryLayers.add(C.ImageryLayer.fromProviderAsync(
   C.SingleTileImageryProvider.fromUrl(earthTexture)
 ));
+const mapSources = {
+  streets: {
+    url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    maximumLevel: 19,
+    credit: new C.Credit('<a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap contributors</a>', true)
+  },
+  satellite: {
+    url: "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg",
+    maximumLevel: 8,
+    credit: new C.Credit('<a href="https://www.earthdata.nasa.gov/">NASA GIBS / Blue Marble</a>', true)
+  }
+};
+let basemapLayer;
+function changeBasemap() {
+  if (basemapLayer) viewer.imageryLayers.remove(basemapLayer);
+  const source = mapSources[$("basemap").value];
+  basemapLayer = source && viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProvider(source));
+  viewer.scene.requestRender();
+}
+if (location.protocol === "file:") {
+  // Local files cannot supply the web referrer required by the OSM tile service.
+  $("basemap").options[0].disabled = true;
+  $("basemap").value = "earth";
+}
+$("basemap").onchange = changeBasemap;
+changeBasemap();
 const station = viewer.entities.add({name:"Ground station", point:{pixelSize:11,
   color:C.Color.WHITE, outlineColor:C.Color.DARKGREEN, outlineWidth:3}});
 const sightLines = viewer.scene.primitives.add(new C.PolylineCollection());
